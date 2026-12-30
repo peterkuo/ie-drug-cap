@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "status": "confirmed",
+  "device": "general",
+  "checkedVersion": "v001",
+  "sources": [
+    {
+      "id": "devices",
+      "kind": "approved",
+      "source": "webapp-kit/design.md",
+      "section": "適用範圍與裝置優先順序",
+      "scope": "愛爾蘭 2026 處方藥上限（Drugs Payment Scheme €80/月，S.I. 77/2022）與 Revenue §469 20% 醫療稅務減免（myAccount/ROS，原 Form Med 1；含單一／跨藥局條件式退款、2026 CCS 藥師處方、§469(3)(c) 已領＋預期理賠扣除、淨所得稅上限及 4 年申報期限）之桌機雙欄一屏、手機直橫向觸控與 A4 列印",
+      "reason": "一般全裝置法規試算工具，支援桌機鍵鼠、手機觸控與無頭離線單檔",
+      "version": "R219 r3"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "ie-drug-cap-2026",
+      "name": "輸入每月核定處方藥費（固定或季節波動）、DPS 註冊與單／跨藥局模式、其他合資格醫療費（非 DPS／2026 CCS／GP／醫院／Med 2 非例行牙科／物理治療）、保險理賠與可用淨所得稅額，即時檢視 DPS 節省、條件式 HSE 退款、20% 稅務減免與最終自付淨額並支援 CSV/A4 匯出",
+      "sources": [
+        "devices"
+      ],
+      "environments": [
+        {
+          "id": "phone",
+          "level": "primary",
+          "mobile": true,
+          "inputs": ["touch"],
+          "hardware": [],
+          "orientation": "portrait",
+          "css": { "min": [360, 740], "sample": [390, 844], "max": [1024, 1366] },
+          "dpr": [1],
+          "minimum": "頂列 ≤ 44px，首屏即見最終自付淨額、DPS €80/月節省與 20% 醫療稅務減免",
+          "fallback": "保留完整數值輸入、快速情境與純文字複製區",
+          "reason": "愛爾蘭家庭與納稅人於手機快速核對處方藥上限與醫療稅務減免"
+        },
+        {
+          "id": "landscape",
+          "level": "primary",
+          "mobile": true,
+          "inputs": ["touch"],
+          "hardware": [],
+          "orientation": "landscape",
+          "css": { "min": [740, 360], "sample": [844, 390], "max": [1366, 1024] },
+          "dpr": [1],
+          "minimum": "橫向旋轉後無水平溢位或遮擋，所有按鈕熱區 ≥ 44px",
+          "fallback": "保留垂直捲動與完整輸入結果對應",
+          "reason": "行動裝置橫向檢視與平板分割畫面"
+        },
+        {
+          "id": "desktop",
+          "level": "primary",
+          "mobile": false,
+          "inputs": ["mouse", "keyboard"],
+          "hardware": [],
+          "orientation": "any",
+          "css": { "min": [640, 480], "sample": [1280, 800], "max": [1920, 1080] },
+          "dpr": [1],
+          "minimum": "1280×800 左結果右輸入雙欄一屏收盡，支援鍵盤輸入、CSV 匯出與乾淨 A4 列印",
+          "fallback": "窄視窗自動退回單欄堆疊，保留全部功能",
+          "reason": "桌面瀏覽器核對年度醫療收據、跨藥局 HSE 退款與 myAccount 申報"
+        }
+      ]
+    }
+  ]
+}

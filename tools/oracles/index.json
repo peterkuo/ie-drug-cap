@@ -1,0 +1,1354 @@
+{
+  "schemaVersion": "1.0.0",
+  "appId": "ie-drug-cap",
+  "cases": [
+    {
+      "id": "ie-dps-01-standard-single-pharmacy",
+      "origin": "independent-hand-calculation",
+      "kind": "official-example",
+      "ruleVersion": "ie-dps-med1-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "SI-77-2022",
+        "HSE-DPS-Card",
+        "TCA-1997-s469"
+      ],
+      "derivation": [
+        "12×€145=€1,740 gross; DPS caps at 12×€80=€960 (€780 DPS savings); 20% §469 relief on €960=€192; final net €768"
+      ],
+      "input": {
+        "activeMonths": "12",
+        "monthlyApprovedRxEur": "145.00",
+        "availableIncomeTaxEur": "5000.00"
+      },
+      "expected": {
+        "annualGrossApprovedRxCents": "174000",
+        "annualNetApprovedRxCents": "96000",
+        "annualDpsSavingsCents": "78000",
+        "annualHseRefundEstCents": "0",
+        "monthsExceedingCapCount": "12",
+        "monthsAtOrAboveCapCount": "12",
+        "netQualifyingHealthCents": "96000",
+        "theoreticalMaxTaxReliefCents": "19200",
+        "estimatedTaxReliefCents": "19200",
+        "unusedTaxReliefCents": "0",
+        "finalNetOutOfPocketCents": "76800"
+      }
+    },
+    {
+      "id": "ie-dps-02-below-cap-plus-gp",
+      "origin": "independent-hand-calculation",
+      "kind": "official-example",
+      "ruleVersion": "ie-dps-med1-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "SI-77-2022",
+        "TCA-1997-s469"
+      ],
+      "derivation": [
+        "12×€55=€660 (<€80/mo, €0 DPS savings) + €240 GP = €900 qualifying; 20% relief=€180; final net €720"
+      ],
+      "input": {
+        "activeMonths": "12",
+        "monthlyApprovedRxEur": "55.00",
+        "annualGpConsultantEur": "240.00",
+        "availableIncomeTaxEur": "3000.00"
+      },
+      "expected": {
+        "annualGrossApprovedRxCents": "66000",
+        "annualNetApprovedRxCents": "66000",
+        "annualDpsSavingsCents": "0",
+        "monthsExceedingCapCount": "0",
+        "netQualifyingHealthCents": "90000",
+        "estimatedTaxReliefCents": "18000",
+        "finalNetOutOfPocketCents": "72000"
+      }
+    },
+    {
+      "id": "ie-dps-03-split-pharmacy-and-insurance",
+      "origin": "independent-hand-calculation",
+      "kind": "official-example",
+      "ruleVersion": "ie-dps-med1-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "HSE-DPS-Refunds",
+        "TCA-1997-s469-3c"
+      ],
+      "derivation": [
+        "6×€130=€780 gross (split pharmacies -> €300 cond. HSE refund, €480 net Rx) + €600 GP + €400 hosp = €1,480 − €350 ins = €1,130 net qual; 20% relief=€226; net €904"
+      ],
+      "input": {
+        "splitPharmacies": "1",
+        "activeMonths": "6",
+        "monthlyApprovedRxEur": "130.00",
+        "annualGpConsultantEur": "600.00",
+        "annualHospitalDiagnosticEur": "400.00",
+        "annualInsuranceReimbursementEur": "350.00",
+        "availableIncomeTaxEur": "4000.00"
+      },
+      "expected": {
+        "annualGrossApprovedRxCents": "78000",
+        "annualNetApprovedRxCents": "48000",
+        "annualDpsSavingsCents": "30000",
+        "annualUpfrontApprovedRxCents": "78000",
+        "annualHseRefundEstCents": "30000",
+        "grossQualifyingHealthCents": "148000",
+        "reimbursementsCents": "35000",
+        "netQualifyingHealthCents": "113000",
+        "estimatedTaxReliefCents": "22600",
+        "totalCombinedSavingsCents": "87600",
+        "finalNetOutOfPocketCents": "90400"
+      }
+    },
+    {
+      "id": "ie-dps-04-split-pharmacy-partial-capped-at-pharmacy1",
+      "origin": "independent-hand-calculation",
+      "kind": "edge-case",
+      "ruleVersion": "ie-dps-med1-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "HSE-DPS-Refunds"
+      ],
+      "derivation": [
+        "Pharmacy 1 €100 capped to €80 (€20 already capped) + Pharmacy 2 €30 = €130 total approved, €110 upfront, €30 cond. HSE refund; net Rx €80; 20%=€16; final net €64"
+      ],
+      "input": {
+        "splitPharmacies": "1",
+        "activeMonths": "1",
+        "monthlyApprovedRxEur": "130.00",
+        "monthlyPharmacyCappedSavingsEur": "20.00",
+        "availableIncomeTaxEur": "5000.00"
+      },
+      "expected": {
+        "annualGrossApprovedRxCents": "13000",
+        "annualNetApprovedRxCents": "8000",
+        "annualDpsSavingsCents": "5000",
+        "annualUpfrontApprovedRxCents": "11000",
+        "annualHseRefundEstCents": "3000",
+        "netQualifyingHealthCents": "8000",
+        "estimatedTaxReliefCents": "1600",
+        "finalNetOutOfPocketCents": "6400"
+      }
+    },
+    {
+      "id": "ie-dps-05-income-tax-cap-120",
+      "origin": "independent-hand-calculation",
+      "kind": "official-example",
+      "ruleVersion": "ie-dps-med1-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "TCA-1997-s469",
+        "Revenue-Tax-Credits"
+      ],
+      "derivation": [
+        "12×€100=€1,200 (€240 DPS, €960 net) + €1,500 Med 2 dental = €2,460; 20% max=€492 capped at €120 available IT (€372 unused); final net €2,340"
+      ],
+      "input": {
+        "activeMonths": "12",
+        "monthlyApprovedRxEur": "100.00",
+        "annualNonRoutineDentalMed2Eur": "1500.00",
+        "availableIncomeTaxEur": "120.00"
+      },
+      "expected": {
+        "annualGrossApprovedRxCents": "120000",
+        "annualNetApprovedRxCents": "96000",
+        "annualDpsSavingsCents": "24000",
+        "netQualifyingHealthCents": "246000",
+        "theoreticalMaxTaxReliefCents": "49200",
+        "estimatedTaxReliefCents": "12000",
+        "unusedTaxReliefCents": "37200",
+        "finalNetOutOfPocketCents": "234000"
+      }
+    },
+    {
+      "id": "ie-dps-06-zero-income-tax-dps-still-applies",
+      "origin": "independent-hand-calculation",
+      "kind": "official-example",
+      "ruleVersion": "ie-dps-med1-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "SI-77-2022",
+        "Revenue-Tax-Credits"
+      ],
+      "derivation": [
+        "12×€180=€2,160 (€1,200 DPS savings, €960 net) + €300 GP = €1,260; €0 available IT -> €0 tax relief (€252 unused); final net €1,260"
+      ],
+      "input": {
+        "activeMonths": "12",
+        "monthlyApprovedRxEur": "180.00",
+        "annualGpConsultantEur": "300.00",
+        "availableIncomeTaxEur": "0.00"
+      },
+      "expected": {
+        "annualGrossApprovedRxCents": "216000",
+        "annualNetApprovedRxCents": "96000",
+        "annualDpsSavingsCents": "120000",
+        "netQualifyingHealthCents": "126000",
+        "theoreticalMaxTaxReliefCents": "25200",
+        "estimatedTaxReliefCents": "0",
+        "unusedTaxReliefCents": "25200",
+        "finalNetOutOfPocketCents": "126000"
+      }
+    },
+    {
+      "id": "ie-dps-07-mixed-non-dps-and-excluded-otc",
+      "origin": "independent-hand-calculation",
+      "kind": "official-example",
+      "ruleVersion": "ie-dps-med1-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "Revenue-TDM-15-01-12-2026",
+        "TCA-1997-s469"
+      ],
+      "derivation": [
+        "12×€95=€1,140 (€180 DPS, €960 net) + €360 prescribed non-DPS/CCS = €1,320 qual (20%=€264); €420 OTC/routine excluded; gross €1,920 -> net €1,476"
+      ],
+      "input": {
+        "activeMonths": "12",
+        "monthlyApprovedRxEur": "95.00",
+        "annualPrescribedNonDpsEur": "360.00",
+        "annualOtcUnapprovedEur": "420.00",
+        "availableIncomeTaxEur": "5000.00"
+      },
+      "expected": {
+        "annualGrossApprovedRxCents": "114000",
+        "annualNetApprovedRxCents": "96000",
+        "annualDpsSavingsCents": "18000",
+        "qualifyingRxOutOfPocketCents": "132000",
+        "netQualifyingHealthCents": "132000",
+        "estimatedTaxReliefCents": "26400",
+        "totalGrossHealthcareSpendCents": "192000",
+        "finalNetOutOfPocketCents": "147600"
+      }
+    },
+    {
+      "id": "ie-dps-08-unregistered-missed-dps",
+      "origin": "independent-hand-calculation",
+      "kind": "official-example",
+      "ruleVersion": "ie-dps-med1-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "HSE-DPS-Card",
+        "TCA-1997-s469-3c"
+      ],
+      "derivation": [
+        "Unregistered for DPS (no refund expected): 12×€150=€1,800 paid (€840 missed DPS); 20% relief=€360; net €1,440"
+      ],
+      "input": {
+        "dpsRegistered": "0",
+        "activeMonths": "12",
+        "monthlyApprovedRxEur": "150.00",
+        "availableIncomeTaxEur": "5000.00"
+      },
+      "expected": {
+        "annualGrossApprovedRxCents": "180000",
+        "annualNetApprovedRxCents": "180000",
+        "annualDpsSavingsCents": "0",
+        "annualMissedDpsSavingsCents": "84000",
+        "netQualifyingHealthCents": "180000",
+        "estimatedTaxReliefCents": "36000",
+        "finalNetOutOfPocketCents": "144000"
+      }
+    },
+    {
+      "id": "ie-dps-09-rounding-6313-unknown-tax",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "ie-dps-med1-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "TCA-1997-s469"
+      ],
+      "derivation": [
+        "€63.13 × 20% = €12.626 -> model HALF_UP €12.63 (conditional, incomeTaxCapMode=unspecified); conditional net €50.50"
+      ],
+      "input": {
+        "activeMonths": "1",
+        "monthlyApprovedRxEur": "63.13",
+        "incomeTaxCapMode": "unspecified"
+      },
+      "expected": {
+        "netQualifyingHealthCents": "6313",
+        "theoreticalMaxTaxReliefCents": "1263",
+        "estimatedTaxReliefCents": "1263",
+        "taxReliefIsConditional": true,
+        "finalNetOutOfPocketCents": "5050"
+      }
+    },
+    {
+      "id": "ie-dps-10-rounding-6312-unknown-tax",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "ie-dps-med1-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "TCA-1997-s469"
+      ],
+      "derivation": [
+        "€63.12 × 20% = €12.624 -> model HALF_UP €12.62 (conditional, incomeTaxCapMode=unspecified); conditional net €50.50"
+      ],
+      "input": {
+        "activeMonths": "1",
+        "monthlyApprovedRxEur": "63.12",
+        "incomeTaxCapMode": "unspecified"
+      },
+      "expected": {
+        "netQualifyingHealthCents": "6312",
+        "theoreticalMaxTaxReliefCents": "1262",
+        "estimatedTaxReliefCents": "1262",
+        "taxReliefIsConditional": true,
+        "finalNetOutOfPocketCents": "5050"
+      }
+    },
+    {
+      "id": "ie-dps-11-seasonal-3m-peak-9m-low",
+      "origin": "independent-hand-calculation",
+      "kind": "official-example",
+      "ruleVersion": "ie-dps-med1-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "SI-77-2022",
+        "HSE-DPS-Card"
+      ],
+      "derivation": [
+        "3 peak mo @ €160 (€240 DPS savings, €240 net) + 9 low mo @ €40 (€0 DPS, €360 net) = €840 gross, €600 net; 20%=€120; final net €480"
+      ],
+      "input": {
+        "scheduleMode": "variable",
+        "peakMonths": "3",
+        "peakMonthlyRxEur": "160.00",
+        "lowMonths": "9",
+        "lowMonthlyRxEur": "40.00",
+        "availableIncomeTaxEur": "2000.00"
+      },
+      "expected": {
+        "annualGrossApprovedRxCents": "84000",
+        "annualNetApprovedRxCents": "60000",
+        "annualDpsSavingsCents": "24000",
+        "monthsExceedingCapCount": "3",
+        "monthsAtOrAboveCapCount": "3",
+        "netQualifyingHealthCents": "60000",
+        "estimatedTaxReliefCents": "12000",
+        "finalNetOutOfPocketCents": "48000"
+      }
+    },
+    {
+      "id": "ie-dps-12-exact-80-cap-at-vs-exceeding",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "ie-dps-med1-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "SI-77-2022"
+      ],
+      "derivation": [
+        "12×€80.00 exact cap: €0 DPS savings, 0 months exceeding cap, 12 months >= cap; 20% of €960=€192; net €768"
+      ],
+      "input": {
+        "activeMonths": "12",
+        "monthlyApprovedRxEur": "80.00",
+        "availableIncomeTaxEur": "5000.00"
+      },
+      "expected": {
+        "annualGrossApprovedRxCents": "96000",
+        "annualNetApprovedRxCents": "96000",
+        "annualDpsSavingsCents": "0",
+        "monthsExceedingCapCount": "0",
+        "monthsAtOrAboveCapCount": "12",
+        "estimatedTaxReliefCents": "19200",
+        "finalNetOutOfPocketCents": "76800"
+      }
+    },
+    {
+      "id": "ie-dps-13-cliff-7999-single-month",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "ie-dps-med1-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "SI-77-2022"
+      ],
+      "derivation": [
+        "1 mo @ €79.99: €0 DPS savings, 20% of €79.99=€15.998 -> €16.00; net €63.99"
+      ],
+      "input": {
+        "activeMonths": "1",
+        "monthlyApprovedRxEur": "79.99",
+        "availableIncomeTaxEur": "5000.00"
+      },
+      "expected": {
+        "annualDpsSavingsCents": "0",
+        "monthsExceedingCapCount": "0",
+        "monthsAtOrAboveCapCount": "0",
+        "theoreticalMaxTaxReliefCents": "1600",
+        "finalNetOutOfPocketCents": "6399"
+      }
+    },
+    {
+      "id": "ie-dps-14-cliff-8001-single-month",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "ie-dps-med1-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "SI-77-2022"
+      ],
+      "derivation": [
+        "1 mo @ €80.01: €0.01 DPS savings, €80.00 net, 20%=€16.00; net €64.00"
+      ],
+      "input": {
+        "activeMonths": "1",
+        "monthlyApprovedRxEur": "80.01",
+        "availableIncomeTaxEur": "5000.00"
+      },
+      "expected": {
+        "annualDpsSavingsCents": "1",
+        "annualNetApprovedRxCents": "8000",
+        "monthsExceedingCapCount": "1",
+        "monthsAtOrAboveCapCount": "1",
+        "theoreticalMaxTaxReliefCents": "1600",
+        "finalNetOutOfPocketCents": "6400"
+      }
+    },
+    {
+      "id": "ie-dps-15-zero-spend-all-categories",
+      "origin": "independent-hand-calculation",
+      "kind": "edge-case",
+      "ruleVersion": "ie-dps-med1-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "SI-77-2022",
+        "TCA-1997-s469"
+      ],
+      "derivation": [
+        "€0 spend across all categories -> €0 DPS, €0 tax relief, €0 net out-of-pocket"
+      ],
+      "input": {
+        "activeMonths": "12",
+        "monthlyApprovedRxEur": "0.00",
+        "availableIncomeTaxEur": "0.00"
+      },
+      "expected": {
+        "totalGrossHealthcareSpendCents": "0",
+        "annualDpsSavingsCents": "0",
+        "estimatedTaxReliefCents": "0",
+        "finalNetOutOfPocketCents": "0"
+      }
+    },
+    {
+      "id": "ie-dps-16-full-insurance-reimbursement-zero-net",
+      "origin": "independent-hand-calculation",
+      "kind": "edge-case",
+      "ruleVersion": "ie-dps-med1-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "TCA-1997-s469-3c"
+      ],
+      "derivation": [
+        "€500 GP fully reimbursed by €500 insurance -> €0 net qualifying, €0 relief, €0 net"
+      ],
+      "input": {
+        "activeMonths": "12",
+        "monthlyApprovedRxEur": "0.00",
+        "annualGpConsultantEur": "500.00",
+        "annualInsuranceReimbursementEur": "500.00",
+        "availableIncomeTaxEur": "5000.00"
+      },
+      "expected": {
+        "grossQualifyingHealthCents": "50000",
+        "reimbursementsCents": "50000",
+        "netQualifyingHealthCents": "0",
+        "estimatedTaxReliefCents": "0",
+        "finalNetOutOfPocketCents": "0"
+      }
+    },
+    {
+      "id": "ie-dps-17-other-grants-plus-insurance-reimb",
+      "origin": "independent-hand-calculation",
+      "kind": "official-example",
+      "ruleVersion": "ie-dps-med1-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "TCA-1997-s469-3c"
+      ],
+      "derivation": [
+        "€960 net Rx + €1,200 hosp = €2,160 − (€800 ins + €160 grants) = €1,200 net qual; 20%=€240; net €960"
+      ],
+      "input": {
+        "activeMonths": "12",
+        "monthlyApprovedRxEur": "80.00",
+        "annualHospitalDiagnosticEur": "1200.00",
+        "annualInsuranceReimbursementEur": "800.00",
+        "annualOtherGrantsReimbursementEur": "160.00",
+        "availableIncomeTaxEur": "5000.00"
+      },
+      "expected": {
+        "grossQualifyingHealthCents": "216000",
+        "reimbursementsCents": "96000",
+        "netQualifyingHealthCents": "120000",
+        "estimatedTaxReliefCents": "24000",
+        "finalNetOutOfPocketCents": "96000"
+      }
+    },
+    {
+      "id": "ie-dps-18-ccs-pharmacist-and-physio",
+      "origin": "independent-hand-calculation",
+      "kind": "official-example",
+      "ruleVersion": "ie-dps-med1-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "Revenue-TDM-15-01-12-2026"
+      ],
+      "derivation": [
+        "4×€50=€200 DPS Rx + €120 CCS Rx + €180 GP/CCS + €450 physio = €950 qual; 20%=€190; net €760"
+      ],
+      "input": {
+        "activeMonths": "4",
+        "monthlyApprovedRxEur": "50.00",
+        "annualPrescribedNonDpsEur": "120.00",
+        "annualGpConsultantEur": "180.00",
+        "annualPhysioMaternityOtherEur": "450.00",
+        "availableIncomeTaxEur": "5000.00"
+      },
+      "expected": {
+        "annualNetApprovedRxCents": "20000",
+        "qualifyingRxOutOfPocketCents": "32000",
+        "otherQualifyingMedicalCents": "63000",
+        "netQualifyingHealthCents": "95000",
+        "estimatedTaxReliefCents": "19000",
+        "finalNetOutOfPocketCents": "76000"
+      }
+    },
+    {
+      "id": "ie-dps-19-otc-only-no-relief",
+      "origin": "independent-hand-calculation",
+      "kind": "edge-case",
+      "ruleVersion": "ie-dps-med1-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "Revenue-TDM-15-01-12-2026"
+      ],
+      "derivation": [
+        "€850 excluded OTC/routine only -> €0 qualifying, €0 relief, €850 net out-of-pocket"
+      ],
+      "input": {
+        "activeMonths": "1",
+        "monthlyApprovedRxEur": "0.00",
+        "annualOtcUnapprovedEur": "850.00",
+        "availableIncomeTaxEur": "5000.00"
+      },
+      "expected": {
+        "netQualifyingHealthCents": "0",
+        "estimatedTaxReliefCents": "0",
+        "totalGrossHealthcareSpendCents": "85000",
+        "finalNetOutOfPocketCents": "85000"
+      }
+    },
+    {
+      "id": "ie-dps-20-high-cost-rx-500-per-month",
+      "origin": "independent-hand-calculation",
+      "kind": "official-example",
+      "ruleVersion": "ie-dps-med1-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "SI-77-2022",
+        "TCA-1997-s469"
+      ],
+      "derivation": [
+        "12×€500=€6,000 gross -> €5,040 DPS savings, €960 net Rx -> €192 tax relief; combined savings €5,232; net €768"
+      ],
+      "input": {
+        "activeMonths": "12",
+        "monthlyApprovedRxEur": "500.00",
+        "availableIncomeTaxEur": "5000.00"
+      },
+      "expected": {
+        "annualGrossApprovedRxCents": "600000",
+        "annualNetApprovedRxCents": "96000",
+        "annualDpsSavingsCents": "504000",
+        "estimatedTaxReliefCents": "19200",
+        "totalCombinedSavingsCents": "523200",
+        "finalNetOutOfPocketCents": "76800"
+      }
+    },
+    {
+      "id": "ie-dps-21-variable-both-tiers-above-cap",
+      "origin": "independent-hand-calculation",
+      "kind": "official-example",
+      "ruleVersion": "ie-dps-med1-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "SI-77-2022"
+      ],
+      "derivation": [
+        "4×€200 + 8×€100 = €1,600 gross -> 12 mo all > €80 cap (€960 net, €640 DPS); 20%=€192; net €768"
+      ],
+      "input": {
+        "scheduleMode": "variable",
+        "peakMonths": "4",
+        "peakMonthlyRxEur": "200.00",
+        "lowMonths": "8",
+        "lowMonthlyRxEur": "100.00",
+        "availableIncomeTaxEur": "5000.00"
+      },
+      "expected": {
+        "annualGrossApprovedRxCents": "160000",
+        "annualNetApprovedRxCents": "96000",
+        "annualDpsSavingsCents": "64000",
+        "monthsExceedingCapCount": "12",
+        "monthsAtOrAboveCapCount": "12",
+        "estimatedTaxReliefCents": "19200",
+        "finalNetOutOfPocketCents": "76800"
+      }
+    },
+    {
+      "id": "ie-dps-22-variable-split-with-pharmacy-cap",
+      "origin": "independent-hand-calculation",
+      "kind": "edge-case",
+      "ruleVersion": "ie-dps-med1-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "HSE-DPS-Refunds"
+      ],
+      "derivation": [
+        "2 peak mo @ €150 (€30/mo already capped -> €120 upfront, €40/mo HSE refund = €80) + 4 low mo @ €50 = €500 gross, €360 net, €440 upfront; 20%=€72; net €288"
+      ],
+      "input": {
+        "scheduleMode": "variable",
+        "splitPharmacies": "1",
+        "peakMonths": "2",
+        "peakMonthlyRxEur": "150.00",
+        "monthlyPharmacyCappedSavingsEur": "30.00",
+        "lowMonths": "4",
+        "lowMonthlyRxEur": "50.00",
+        "availableIncomeTaxEur": "5000.00"
+      },
+      "expected": {
+        "annualGrossApprovedRxCents": "50000",
+        "annualNetApprovedRxCents": "36000",
+        "annualDpsSavingsCents": "14000",
+        "annualUpfrontApprovedRxCents": "44000",
+        "annualHseRefundEstCents": "8000",
+        "estimatedTaxReliefCents": "7200",
+        "finalNetOutOfPocketCents": "28800"
+      }
+    },
+    {
+      "id": "ie-dps-23-variable-unregistered-missed-dps",
+      "origin": "independent-hand-calculation",
+      "kind": "edge-case",
+      "ruleVersion": "ie-dps-med1-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "HSE-DPS-Card"
+      ],
+      "derivation": [
+        "Variable unregistered: 3×€160 + 9×€40 = €840 paid (€240 missed DPS); 20%=€168; net €672"
+      ],
+      "input": {
+        "scheduleMode": "variable",
+        "dpsRegistered": "0",
+        "peakMonths": "3",
+        "peakMonthlyRxEur": "160.00",
+        "lowMonths": "9",
+        "lowMonthlyRxEur": "40.00",
+        "availableIncomeTaxEur": "5000.00"
+      },
+      "expected": {
+        "annualGrossApprovedRxCents": "84000",
+        "annualNetApprovedRxCents": "84000",
+        "annualDpsSavingsCents": "0",
+        "annualMissedDpsSavingsCents": "24000",
+        "estimatedTaxReliefCents": "16800",
+        "finalNetOutOfPocketCents": "67200"
+      }
+    },
+    {
+      "id": "ie-dps-24-exact-tax-cap-match",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "ie-dps-med1-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "Revenue-Tax-Credits"
+      ],
+      "derivation": [
+        "Available IT €192.00 == theoretical max €192.00 -> €192.00 relief, €0 unused"
+      ],
+      "input": {
+        "activeMonths": "12",
+        "monthlyApprovedRxEur": "145.00",
+        "availableIncomeTaxEur": "192.00"
+      },
+      "expected": {
+        "theoreticalMaxTaxReliefCents": "19200",
+        "estimatedTaxReliefCents": "19200",
+        "unusedTaxReliefCents": "0",
+        "finalNetOutOfPocketCents": "76800"
+      }
+    },
+    {
+      "id": "ie-dps-25-tax-cap-1-cent-below",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "ie-dps-med1-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "Revenue-Tax-Credits"
+      ],
+      "derivation": [
+        "Available IT €191.99 < €192.00 -> €191.99 relief, €0.01 unused, net €768.01"
+      ],
+      "input": {
+        "activeMonths": "12",
+        "monthlyApprovedRxEur": "145.00",
+        "availableIncomeTaxEur": "191.99"
+      },
+      "expected": {
+        "theoreticalMaxTaxReliefCents": "19200",
+        "estimatedTaxReliefCents": "19199",
+        "unusedTaxReliefCents": "1",
+        "finalNetOutOfPocketCents": "76801"
+      }
+    },
+    {
+      "id": "ie-dps-26-rounding-point2-cents-down",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "ie-dps-med1-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "TCA-1997-s469"
+      ],
+      "derivation": [
+        "€10.01 × 20% = €2.002 -> rounds to €2.00, net €8.01"
+      ],
+      "input": {
+        "activeMonths": "1",
+        "monthlyApprovedRxEur": "10.01",
+        "availableIncomeTaxEur": "5000.00"
+      },
+      "expected": {
+        "netQualifyingHealthCents": "1001",
+        "theoreticalMaxTaxReliefCents": "200",
+        "estimatedTaxReliefCents": "200",
+        "finalNetOutOfPocketCents": "801"
+      }
+    },
+    {
+      "id": "ie-dps-27-rounding-point8-cents-up",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "ie-dps-med1-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "TCA-1997-s469"
+      ],
+      "derivation": [
+        "€10.04 × 20% = €2.008 -> rounds to €2.01, net €8.03"
+      ],
+      "input": {
+        "activeMonths": "1",
+        "monthlyApprovedRxEur": "10.04",
+        "availableIncomeTaxEur": "5000.00"
+      },
+      "expected": {
+        "netQualifyingHealthCents": "1004",
+        "theoreticalMaxTaxReliefCents": "201",
+        "estimatedTaxReliefCents": "201",
+        "finalNetOutOfPocketCents": "803"
+      }
+    },
+    {
+      "id": "ie-dps-28-med2-dental-plus-insurance-cap",
+      "origin": "independent-hand-calculation",
+      "kind": "official-example",
+      "ruleVersion": "ie-dps-med1-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "Revenue-Dental-Med2",
+        "Revenue-Tax-Credits"
+      ],
+      "derivation": [
+        "€960 Rx + €3,000 Med 2 dental = €3,960 − €600 ins = €3,360; 20% max=€672 capped at €500 IT (€172 unused); net €2,860"
+      ],
+      "input": {
+        "activeMonths": "12",
+        "monthlyApprovedRxEur": "80.00",
+        "annualNonRoutineDentalMed2Eur": "3000.00",
+        "annualInsuranceReimbursementEur": "600.00",
+        "availableIncomeTaxEur": "500.00"
+      },
+      "expected": {
+        "grossQualifyingHealthCents": "396000",
+        "netQualifyingHealthCents": "336000",
+        "theoreticalMaxTaxReliefCents": "67200",
+        "estimatedTaxReliefCents": "50000",
+        "unusedTaxReliefCents": "17200",
+        "finalNetOutOfPocketCents": "286000"
+      }
+    },
+    {
+      "id": "ie-dps-29-window-start-2026-01-01",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "ie-dps-med1-2026",
+      "evaluationDate": "2026-01-01",
+      "sourceRefs": [
+        "SI-77-2022",
+        "TCA-1997-s469"
+      ],
+      "derivation": [
+        "First day of 2026 active window: 1 mo @ €100 -> €20 DPS, €16 relief, €64 net"
+      ],
+      "input": {
+        "activeMonths": "1",
+        "monthlyApprovedRxEur": "100.00",
+        "availableIncomeTaxEur": "5000.00"
+      },
+      "expected": {
+        "annualDpsSavingsCents": "2000",
+        "estimatedTaxReliefCents": "1600",
+        "finalNetOutOfPocketCents": "6400"
+      }
+    },
+    {
+      "id": "ie-dps-30-window-end-2026-12-31",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "ie-dps-med1-2026",
+      "evaluationDate": "2026-12-31",
+      "sourceRefs": [
+        "SI-77-2022",
+        "TCA-1997-s469"
+      ],
+      "derivation": [
+        "Last day of 2026 active window: 1 mo @ €100 -> €20 DPS, €16 relief, €64 net"
+      ],
+      "input": {
+        "activeMonths": "1",
+        "monthlyApprovedRxEur": "100.00",
+        "availableIncomeTaxEur": "5000.00"
+      },
+      "expected": {
+        "annualDpsSavingsCents": "2000",
+        "estimatedTaxReliefCents": "1600",
+        "finalNetOutOfPocketCents": "6400"
+      }
+    },
+    {
+      "id": "ie-dps-31-all-categories-combined",
+      "origin": "independent-hand-calculation",
+      "kind": "official-example",
+      "ruleVersion": "ie-dps-med1-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "SI-77-2022",
+        "TCA-1997-s469",
+        "Revenue-TDM-15-01-12-2026"
+      ],
+      "derivation": [
+        "12×€120=€1,440 (€480 DPS, €960 net) + €200 non-DPS + €1,900 other med = €3,060 − €500 reimb = €2,560 qual; 20%=€512; +€150 OTC -> gross €3,690, net €2,198"
+      ],
+      "input": {
+        "activeMonths": "12",
+        "monthlyApprovedRxEur": "120.00",
+        "annualPrescribedNonDpsEur": "200.00",
+        "annualGpConsultantEur": "350.00",
+        "annualHospitalDiagnosticEur": "500.00",
+        "annualNonRoutineDentalMed2Eur": "800.00",
+        "annualPhysioMaternityOtherEur": "250.00",
+        "annualOtcUnapprovedEur": "150.00",
+        "annualInsuranceReimbursementEur": "400.00",
+        "annualOtherGrantsReimbursementEur": "100.00",
+        "availableIncomeTaxEur": "5000.00"
+      },
+      "expected": {
+        "annualGrossApprovedRxCents": "144000",
+        "annualNetApprovedRxCents": "96000",
+        "annualDpsSavingsCents": "48000",
+        "qualifyingRxOutOfPocketCents": "116000",
+        "otherQualifyingMedicalCents": "190000",
+        "grossQualifyingHealthCents": "306000",
+        "reimbursementsCents": "50000",
+        "netQualifyingHealthCents": "256000",
+        "estimatedTaxReliefCents": "51200",
+        "totalGrossHealthcareSpendCents": "369000",
+        "totalCombinedSavingsCents": "149200",
+        "finalNetOutOfPocketCents": "219800"
+      }
+    },
+    {
+      "id": "ie-dps-32-variable-split-both-tiers-capped",
+      "origin": "independent-hand-calculation",
+      "kind": "edge-case",
+      "ruleVersion": "ie-dps-med1-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "HSE-DPS-Refunds"
+      ],
+      "derivation": [
+        "Seasonal split-pharmacy both tiers > €80: 2 peak mo @ €150 (€30 capped -> €120 upfront, €40 refund) + 4 low mo @ €120 (€30 capped -> €90 upfront, €10 refund) = €780 gross, €600 upfront, €120 cond. HSE refund, €480 net Rx, €96 relief, €384 net"
+      ],
+      "input": {
+        "scheduleMode": "variable",
+        "splitPharmacies": "1",
+        "peakMonths": "2",
+        "peakMonthlyRxEur": "150.00",
+        "lowMonths": "4",
+        "lowMonthlyRxEur": "120.00",
+        "monthlyPharmacyCappedSavingsEur": "30.00",
+        "availableIncomeTaxEur": "5000.00"
+      },
+      "expected": {
+        "annualGrossApprovedRxCents": "78000",
+        "annualNetApprovedRxCents": "48000",
+        "annualDpsSavingsCents": "30000",
+        "annualUpfrontApprovedRxCents": "60000",
+        "annualHseRefundEstCents": "12000",
+        "estimatedTaxReliefCents": "9600",
+        "finalNetOutOfPocketCents": "38400"
+      }
+    }
+  ],
+  "r230Probes": {
+    "amount": {
+      "digits": 2,
+      "decimal": ".",
+      "group": ",",
+      "allowGrouping": false,
+      "allowSpaceGrouping": false,
+      "signed": false,
+      "min": "0",
+      "max": "25000000",
+      "empty": null,
+      "zero": 0,
+      "grouped": [
+        "1,200.00",
+        null
+      ],
+      "extra": [
+        [
+          "80.00",
+          8000
+        ],
+        [
+          "145.00",
+          14500
+        ],
+        [
+          "63.13",
+          6313
+        ],
+        [
+          "1,200.00",
+          null
+        ],
+        [
+          "-10.00",
+          null
+        ],
+        [
+          "10.005",
+          null
+        ]
+      ],
+      "basis": "IE-DPS-AMOUNT: Strict EUR cents parser (2 decimals, ungrouped, unsigned, 0..250,000.00)"
+    },
+    "fields": {
+      "activeMonthsField": {
+        "field": "activeMonths",
+        "outputId": "annualNetApprovedRxCents",
+        "evaluationDate": "2026-06-15",
+        "valid": [
+          "12",
+          96000
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "0",
+            null
+          ],
+          [
+            "13",
+            null
+          ],
+          [
+            "6.5",
+            null
+          ]
+        ],
+        "basis": "S.I. 77/2022: Uniform active prescription months accepts integer 1..12"
+      },
+      "monthlyApprovedRxField": {
+        "field": "monthlyApprovedRxEur",
+        "outputId": "annualDpsSavingsCents",
+        "evaluationDate": "2026-06-15",
+        "valid": [
+          "145.00",
+          78000
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "-1.00",
+            null
+          ],
+          [
+            "25000.01",
+            null
+          ],
+          [
+            "1,200.00",
+            null
+          ]
+        ],
+        "basis": "HSE DPS: Monthly approved Rx at HSE reimbursement prices accepts 0.00..25,000.00 EUR"
+      },
+      "pharmacyCappedField": {
+        "field": "monthlyPharmacyCappedSavingsEur",
+        "outputId": "annualHseRefundEstCents",
+        "evaluationDate": "2026-06-15",
+        "valid": [
+          {
+            "splitPharmacies": "1",
+            "monthlyApprovedRxEur": "130.00",
+            "monthlyPharmacyCappedSavingsEur": "20.00"
+          },
+          36000
+        ],
+        "cases": [
+          [
+            {
+              "splitPharmacies": "0",
+              "monthlyApprovedRxEur": "130.00",
+              "monthlyPharmacyCappedSavingsEur": "20.00"
+            },
+            null
+          ],
+          [
+            {
+              "splitPharmacies": "1",
+              "monthlyApprovedRxEur": "130.00",
+              "monthlyPharmacyCappedSavingsEur": "50.01"
+            },
+            null
+          ]
+        ],
+        "basis": "HSE Split-Pharmacy Refunds: Pharmacy #1 capped savings requires splitPharmacies=1 and <= monthly excess above €80"
+      },
+      "peakMonthsField": {
+        "field": "peakMonths",
+        "outputId": "annualDpsSavingsCents",
+        "evaluationDate": "2026-06-15",
+        "valid": [
+          {
+            "scheduleMode": "variable",
+            "peakMonths": "3",
+            "lowMonths": "9"
+          },
+          24000
+        ],
+        "cases": [
+          [
+            {
+              "scheduleMode": "variable",
+              "peakMonths": "0",
+              "lowMonths": "0"
+            },
+            null
+          ],
+          [
+            {
+              "scheduleMode": "variable",
+              "peakMonths": "7",
+              "lowMonths": "6"
+            },
+            null
+          ]
+        ],
+        "basis": "Seasonal Variable Mode: peakMonths + lowMonths strictly bounded in 1..12"
+      },
+      "prescribedNonDpsField": {
+        "field": "annualPrescribedNonDpsEur",
+        "outputId": "netQualifyingHealthCents",
+        "evaluationDate": "2026-06-15",
+        "valid": [
+          "360.00",
+          132000
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "-5.00",
+            null
+          ],
+          [
+            "250000.01",
+            null
+          ]
+        ],
+        "basis": "TCA 1997 §469 & 2026 TDM §3.2: Prescribed non-DPS / CCS medicines accept 0.00..250,000.00 EUR"
+      },
+      "gpConsultantField": {
+        "field": "annualGpConsultantEur",
+        "outputId": "otherQualifyingMedicalCents",
+        "evaluationDate": "2026-06-15",
+        "valid": [
+          "240.00",
+          24000
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "-10.00",
+            null
+          ],
+          [
+            "250000.01",
+            null
+          ]
+        ],
+        "basis": "TCA 1997 §469: GP, consultant & 2026 CCS pharmacist fees accept 0.00..250,000.00 EUR"
+      },
+      "hospitalDiagnosticField": {
+        "field": "annualHospitalDiagnosticEur",
+        "outputId": "otherQualifyingMedicalCents",
+        "evaluationDate": "2026-06-15",
+        "valid": [
+          "400.00",
+          40000
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "-1.00",
+            null
+          ],
+          [
+            "250000.01",
+            null
+          ]
+        ],
+        "basis": "TCA 1997 §469: Hospital & practitioner-referred diagnostic fees accept 0.00..250,000.00 EUR"
+      },
+      "nonRoutineDentalField": {
+        "field": "annualNonRoutineDentalMed2Eur",
+        "outputId": "netQualifyingHealthCents",
+        "evaluationDate": "2026-06-15",
+        "valid": [
+          "1500.00",
+          246000
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "-1.00",
+            null
+          ],
+          [
+            "250000.01",
+            null
+          ]
+        ],
+        "basis": "TCA 1997 §469 & Form Med 2: Non-routine dental accepts 0.00..250,000.00 EUR"
+      },
+      "otcUnapprovedField": {
+        "field": "annualOtcUnapprovedEur",
+        "outputId": "finalNetOutOfPocketCents",
+        "evaluationDate": "2026-06-15",
+        "valid": [
+          "420.00",
+          118800
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "-1.00",
+            null
+          ],
+          [
+            "250000.01",
+            null
+          ]
+        ],
+        "basis": "TCA 1997 §469: Excluded OTC / routine dental & ophthalmic tracked separately without tax relief"
+      },
+      "insuranceReimbursementField": {
+        "field": "annualInsuranceReimbursementEur",
+        "outputId": "netQualifyingHealthCents",
+        "evaluationDate": "2026-06-15",
+        "valid": [
+          "100.00",
+          86000
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "-1.00",
+            null
+          ],
+          [
+            "960.01",
+            null
+          ]
+        ],
+        "basis": "TCA 1997 §469(3)(c): Received + receivable reimbursements cannot exceed gross qualifying health expenses"
+      },
+      "availableIncomeTaxField": {
+        "field": "availableIncomeTaxEur",
+        "outputId": "estimatedTaxReliefCents",
+        "evaluationDate": "2026-06-15",
+        "valid": [
+          "5000.00",
+          19200
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "-1.00",
+            null
+          ],
+          [
+            "500000.01",
+            null
+          ]
+        ],
+        "basis": "TCA 1997 §469: Non-refundable Income Tax liability cap accepts 0.00..500,000.00 EUR"
+      },
+      "scheduleModeEnumField": {
+        "field": "scheduleMode",
+        "outputId": "annualGrossApprovedRxCents",
+        "evaluationDate": "2026-06-15",
+        "valid": [
+          "uniform",
+          174000
+        ],
+        "cases": [
+          [
+            "weekly",
+            null
+          ],
+          [
+            "",
+            null
+          ]
+        ],
+        "basis": "Schedule mode enum accepts uniform, variable"
+      },
+      "splitPharmaciesEnumField": {
+        "field": "splitPharmacies",
+        "outputId": "annualHseRefundEstCents",
+        "evaluationDate": "2026-06-15",
+        "valid": [
+          {
+            "dpsRegistered": "1",
+            "splitPharmacies": "0"
+          },
+          0
+        ],
+        "cases": [
+          [
+            {
+              "dpsRegistered": "0",
+              "splitPharmacies": "1"
+            },
+            null
+          ],
+          [
+            "yes",
+            null
+          ]
+        ],
+        "basis": "HSE DPS: splitPharmacies=1 strictly requires dpsRegistered=1"
+      }
+    },
+    "boundaries": {
+      "dpsCapMonthlyCliff": {
+        "field": "monthlyApprovedRxEur",
+        "outputId": "annualDpsSavingsCents",
+        "evaluationDate": "2026-06-15",
+        "before": [
+          {
+            "activeMonths": "1",
+            "monthlyApprovedRxEur": "79.99"
+          },
+          0
+        ],
+        "at": [
+          {
+            "activeMonths": "1",
+            "monthlyApprovedRxEur": "80.00"
+          },
+          0
+        ],
+        "after": [
+          {
+            "activeMonths": "1",
+            "monthlyApprovedRxEur": "80.01"
+          },
+          1
+        ],
+        "basis": "S.I. No. 77/2022: Monthly €80.00 DPS cap cliff (€79.99 -> €0, €80.00 -> €0, €80.01 -> €0.01)"
+      },
+      "incomeTaxCapCliff": {
+        "field": "availableIncomeTaxEur",
+        "outputId": "estimatedTaxReliefCents",
+        "evaluationDate": "2026-06-15",
+        "before": [
+          {
+            "activeMonths": "12",
+            "monthlyApprovedRxEur": "145.00",
+            "availableIncomeTaxEur": "191.99"
+          },
+          19199
+        ],
+        "at": [
+          {
+            "activeMonths": "12",
+            "monthlyApprovedRxEur": "145.00",
+            "availableIncomeTaxEur": "192.00"
+          },
+          19200
+        ],
+        "after": [
+          {
+            "activeMonths": "12",
+            "monthlyApprovedRxEur": "145.00",
+            "availableIncomeTaxEur": "192.01"
+          },
+          19200
+        ],
+        "basis": "TCA 1997 §469: Non-refundable Income Tax credit cliff (€191.99 -> €191.99, €192.00 -> €192.00, €192.01 -> €192.00)"
+      }
+    }
+  }
+}

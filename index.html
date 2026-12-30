@@ -1,0 +1,365 @@
+<!doctype html>
+<html lang="en" data-region="IE">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self' https://taione.goatcounter.com; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="author" content="TaiOne">
+  <meta name="theme-color" content="#f5f3ee">
+  <meta name="description" content="Ireland 2026 Drugs Payment Scheme (€80/month household cap, S.I. 77/2022) &amp; Revenue §469 20% Health Expenses Tax Relief (myAccount/ROS, formerly Form Med 1) — exact BigInt offline calculator.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Ireland Drugs Payment Scheme &amp; Med 1 Tax Relief Calculator (2026)">
+  <meta property="og:description" content="Calculate your 2026 Ireland €80/month DPS family prescription cap, conditional split-pharmacy HSE refund, and Revenue §469 20% health expenses tax relief with Income Tax cap — 100% offline.">
+  <title>Ireland Drugs Payment Scheme &amp; Med 1 Tax Relief</title>
+  <!-- web:head -->
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icons/app-192.png">
+  <link rel="apple-touch-icon" href="./icons/app-180.png">
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./version.js"></script>
+  <script defer src="./locales.js"></script>
+  <script defer src="./calc-kit.js"></script>
+  <script defer src="./calc-descriptor.js"></script>
+  <script defer src="./calc.js"></script>
+  <script defer src="./app.js"></script>
+  <script defer src="./site.js"></script>
+  <script defer src="./download.js"></script>
+  <script defer src="./versions.js"></script>
+  <!-- /web:head -->
+</head>
+<body>
+  <main data-region="IE">
+    <header class="topbar">
+      <div class="brand">
+        <div class="title-row">
+          <svg class="brand-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 3.5a5 5 0 0 1 7.07 7.07l-7 7a5 5 0 0 1-7.07-7.07l7-7Z"/><path d="M8.5 8.5l7 7"/></svg>
+          <strong id="appTitle" data-text="appTitle">Ireland Drugs Payment Scheme &amp; Med 1 Tax Relief</strong>
+          <span id="regionBadge" class="region-pill" dir="ltr" data-text="regionBadge">IE · 2026 €80/mo + 20%</span>
+        </div>
+        <span class="ver-wrap" dir="ltr">
+          <small id="version"></small>
+          <small class="beta-tag">· Beta</small>
+          <small class="byline">by TaiOne</small>
+        </span>
+      </div>
+      <div class="top-actions">
+        <button id="undoStepBtn" type="button" class="icon-btn" aria-label="Undo" disabled>↶</button>
+        <button id="redoStepBtn" type="button" class="icon-btn" aria-label="Redo" disabled>↷</button>
+        <button id="share" type="button" class="icon-btn" aria-label="Share app link">↗</button>
+        <button id="help" type="button" class="icon-btn" aria-label="Help &amp; settings" aria-haspopup="dialog">?</button>
+      </div>
+    </header>
+
+    <div id="lawReview" class="law-banner" role="status" hidden>
+      <span data-text="lawReviewText">2026 law review boundary reached (2027-01-01). Verify current HSE DPS threshold and Revenue §469 rules on hse.ie and revenue.ie.</span>
+    </div>
+
+    <div id="storageBanner" class="storage-banner" role="status" hidden>
+      <span id="storageBannerText" data-text="storageRecoveryMsg">Saved settings used a newer or unreadable format. Running on safe defaults.</span>
+      <button id="recoverStorageBtn" type="button" class="btn-ghost" data-text="storageRecoverBtn">Reset saved data</button>
+    </div>
+
+    <div id="errorBanner" class="storage-banner" role="alert" hidden>
+      <span data-text="errorRecovery">Unexpected error. Reset inputs or reload the page.</span>
+      <button id="errorReset" type="button" class="btn-ghost" data-text="reset">Reset</button>
+    </div>
+
+    <nav class="mobile-tabs" aria-label="Sections">
+      <button type="button" class="tab-btn is-active" data-tab="result" data-text="tabResult">Result</button>
+      <button type="button" class="tab-btn" data-tab="input" data-text="tabInput">Inputs</button>
+      <button type="button" class="tab-btn" data-tab="detail" data-text="tabDetail">Details</button>
+    </nav>
+
+    <div class="workbench-grid" data-active-tab="result">
+      <section class="card hero-card" data-panel="result" aria-live="polite">
+        <div class="hero-head">
+          <span id="heroLabelOut" class="label" data-text="heroLabel">Final Net Out-of-Pocket (After DPS Cap &amp; 20% Tax Relief)</span>
+          <span id="statusPill" class="status-pill" data-status="ok">DPS Active · 20% Relief</span>
+        </div>
+
+        <div class="hero-metric">
+          <output id="heroTotalOut" dir="ltr">€768.00</output>
+          <span id="heroSubOut" class="sub-metric num" dir="ltr">€1,740.00 gross − €780.00 DPS − €192.00 tax relief</span>
+        </div>
+
+        <div class="compare-bars" aria-hidden="true">
+          <div class="bar-row">
+            <span class="bar-label" data-text="barGrossLabel">Gross Spend</span>
+            <div class="bar-track"><span id="barGrossFill" class="bar-fill"></span></div>
+            <strong id="barGrossVal" class="bar-val num" dir="ltr">€1,740.00</strong>
+          </div>
+          <div class="bar-row">
+            <span class="bar-label" data-text="barDpsLabel">DPS Savings</span>
+            <div class="bar-track"><span id="barDpsFill" class="bar-fill is-winner"></span></div>
+            <strong id="barDpsVal" class="bar-val num accent-text" dir="ltr">€780.00</strong>
+          </div>
+          <div class="bar-row">
+            <span class="bar-label" data-text="barReliefLabel">20% Tax Relief</span>
+            <div class="bar-track"><span id="barReliefFill" class="bar-fill is-info"></span></div>
+            <strong id="barReliefVal" class="bar-val num" dir="ltr">€192.00</strong>
+          </div>
+          <div class="bar-row">
+            <span class="bar-label" data-text="barNetLabel">Net Out-of-Pocket</span>
+            <div class="bar-track"><span id="barNetFill" class="bar-fill is-net"></span></div>
+            <strong id="barNetVal" class="bar-val num" dir="ltr">€768.00</strong>
+          </div>
+        </div>
+
+        <div class="hero-foot-grid">
+          <div class="foot-cell">
+            <span class="muted" data-text="kpiDpsLabel">DPS Cap Savings (€80/mo)</span>
+            <strong id="dpsSavingsOut" class="num accent-text" dir="ltr">€780.00</strong>
+            <small id="dpsSavingsSub" class="cell-sub num" dir="ltr">12/12 months &gt; €80 cap</small>
+          </div>
+          <div class="foot-cell">
+            <span class="muted" data-text="kpiQualLabel">Net Qualifying (§469 Base)</span>
+            <strong id="qualBaseOut" class="num" dir="ltr">€960.00</strong>
+            <small id="qualBaseSub" class="cell-sub num" dir="ltr">Net Rx + other − reimbursements</small>
+          </div>
+          <div class="foot-cell">
+            <span class="muted" data-text="kpiReliefLabel">20% Health Tax Relief</span>
+            <strong id="taxReliefOut" class="num accent-text" dir="ltr">€192.00</strong>
+            <small id="taxReliefSub" class="cell-sub num" dir="ltr">Income Tax only · €0 USC/PRSI</small>
+          </div>
+          <div class="foot-cell">
+            <span class="muted" data-text="kpiHseRefundLabel">HSE Split-Pharmacy Refund</span>
+            <strong id="hseRefundOut" class="num" dir="ltr">€0.00</strong>
+            <small id="hseRefundSub" class="cell-sub num" dir="ltr">Capped at single GMS pharmacy</small>
+          </div>
+        </div>
+
+        <div class="compare-box" data-panel="detail">
+          <div class="compare-head">
+            <strong data-text="compareTitle">Statutory DPS Cap &amp; Revenue §469 Breakdown</strong>
+            <span class="trace-tag"><span data-text="traceLabel">Active Rule</span>: <code id="traceRuleVal" dir="ltr">—</code></span>
+          </div>
+          <table class="detail-table">
+            <tbody>
+              <tr>
+                <td data-text="rowDpsCap">DPS Monthly Cap &amp; Months</td>
+                <td id="dpsCapDetailOut" class="num" dir="ltr">€80.00/mo · 12 active (12 &gt; cap)</td>
+              </tr>
+              <tr>
+                <td data-text="rowRxBase">Prescribed Drugs (§469 Base)</td>
+                <td id="rxBaseDetailOut" class="num" dir="ltr">€960.00 net DPS + €0.00 non-DPS</td>
+              </tr>
+              <tr>
+                <td data-text="rowReimb">Reimbursements Deducted (§469(3)(c))</td>
+                <td id="reimbDetailOut" class="num" dir="ltr">€0.00 insurance/grants · €0.00 OTC excl.</td>
+              </tr>
+              <tr>
+                <td data-text="rowTaxCap">Income Tax Cap &amp; 4-Year Window</td>
+                <td id="taxCapDetailOut" class="num" dir="ltr">Unused €0.00 · Claim by 2030-12-31</td>
+              </tr>
+            </tbody>
+          </table>
+          <p id="validationMsg" class="validation-msg" role="alert" hidden></p>
+          <p id="policyNotice" class="policy-notice" role="status" hidden></p>
+        </div>
+
+        <div class="action-bar">
+          <button id="copySummaryBtn" type="button" class="btn-primary" data-text="copySummary">Copy Summary</button>
+          <button id="exportCsvBtn" type="button" class="btn-secondary" data-text="exportCsv">Export CSV</button>
+          <button id="printBtn" type="button" class="btn-secondary" data-text="printBtn">Print A4</button>
+          <button id="shareBtn" type="button" class="btn-secondary" data-text="shareBtn">Share</button>
+          <button id="shareIncludeScenarioBtn" type="button" class="chip-toggle" aria-pressed="false" data-text="shareIncludeLabel">Include scenario</button>
+        </div>
+      </section>
+
+      <section class="card input-card" data-panel="input">
+        <div class="section-head">
+          <strong data-text="inputsTitle">DPS Prescriptions, Medical Costs &amp; Tax Cap</strong>
+          <button id="resetBtn" type="button" class="btn-link" data-text="reset">Reset</button>
+        </div>
+
+        <div class="preset-row" role="group" aria-label="Quick Scenarios">
+          <button id="presetSingleBtn" type="button" class="chip-btn is-active" data-text="presetSingle">€145/mo DPS</button>
+          <button id="presetSplitBtn" type="button" class="chip-btn" data-text="presetSplit">Split + Insurance</button>
+          <button id="presetLowTaxBtn" type="button" class="chip-btn" data-text="presetLowTax">€120 Tax Cap</button>
+          <button id="presetSeasonalBtn" type="button" class="chip-btn" data-text="presetSeasonal">Seasonal 3m/9m</button>
+        </div>
+
+        <div class="form-grid">
+          <label class="field">
+            <span data-text="scheduleModeLabel">Prescription Schedule</span>
+            <select id="scheduleModeIn">
+              <option value="uniform" selected data-text="scheduleUniform">Uniform monthly spend</option>
+              <option value="variable" data-text="scheduleVariable">Seasonal (peak + low months)</option>
+            </select>
+          </label>
+
+          <label class="field">
+            <span data-text="dpsRegLabel">DPS Registration (€80/mo cap)</span>
+            <select id="dpsRegisteredIn">
+              <option value="1" selected data-text="dpsRegYes">Registered (DPS card)</option>
+              <option value="0" data-text="dpsRegNo">Not registered</option>
+            </select>
+          </label>
+
+          <label class="field">
+            <span data-text="splitPharmLabel">Pharmacy Usage</span>
+            <select id="splitPharmaciesIn">
+              <option value="0" selected data-text="splitPharmNo">Single GMS pharmacy (capped)</option>
+              <option value="1" data-text="splitPharmYes">Split GMS pharmacies (refund)</option>
+            </select>
+          </label>
+
+          <label class="field">
+            <span data-text="taxCapModeLabel">Net Income Tax Liability</span>
+            <select id="incomeTaxCapModeIn">
+              <option value="known" selected data-text="taxCapKnown">Known net Income Tax</option>
+              <option value="unspecified" data-text="taxCapUnknown">Unknown (theoretical max)</option>
+            </select>
+          </label>
+
+          <label id="activeMonthsWrap" class="field">
+            <span data-text="activeMonthsLabel">Active Prescription Months (1–12)</span>
+            <input id="activeMonthsIn" type="text" inputmode="numeric" autocomplete="off" value="12" dir="ltr">
+          </label>
+
+          <label id="monthlyRxWrap" class="field">
+            <span data-text="monthlyRxLabel">Monthly Approved Rx (€/mo)</span>
+            <input id="monthlyApprovedRxIn" type="text" inputmode="decimal" autocomplete="off" value="145.00" dir="ltr">
+          </label>
+
+          <label id="peakMonthsWrap" class="field" hidden>
+            <span data-text="peakMonthsLabel">Peak Months (0–12)</span>
+            <input id="peakMonthsIn" type="text" inputmode="numeric" autocomplete="off" value="3" dir="ltr">
+          </label>
+
+          <label id="peakRxWrap" class="field" hidden>
+            <span data-text="peakRxLabel">Peak Month Approved Rx (€/mo)</span>
+            <input id="peakMonthlyRxIn" type="text" inputmode="decimal" autocomplete="off" value="160.00" dir="ltr">
+          </label>
+
+          <label id="lowMonthsWrap" class="field" hidden>
+            <span data-text="lowMonthsLabel">Low Months (0–12)</span>
+            <input id="lowMonthsIn" type="text" inputmode="numeric" autocomplete="off" value="9" dir="ltr">
+          </label>
+
+          <label id="lowRxWrap" class="field" hidden>
+            <span data-text="lowRxLabel">Low Month Approved Rx (€/mo)</span>
+            <input id="lowMonthlyRxIn" type="text" inputmode="decimal" autocomplete="off" value="40.00" dir="ltr">
+          </label>
+
+          <label id="pharmacyCappedWrap" class="field" hidden>
+            <span data-text="pharmacyCappedLabel">Already Capped at Pharmacy #1 (€/mo)</span>
+            <input id="monthlyPharmacyCappedSavingsIn" type="text" inputmode="decimal" autocomplete="off" value="0.00" dir="ltr">
+          </label>
+
+          <label id="availTaxWrap" class="field">
+            <span data-text="availTaxLabel">Available Net Income Tax (€/yr)</span>
+            <input id="availableIncomeTaxIn" type="text" inputmode="decimal" autocomplete="off" value="5000.00" dir="ltr">
+          </label>
+        </div>
+
+        <details id="medicalDetails" class="sub-panel">
+          <summary data-text="medicalSectionTitle">Other Qualifying Health Expenses (§469 · 20%)</summary>
+          <div class="form-grid sub-grid">
+            <label class="field">
+              <span data-text="nonDpsRxLabel">Prescribed Non-DPS / CCS Rx (€/yr)</span>
+              <input id="annualPrescribedNonDpsIn" type="text" inputmode="decimal" autocomplete="off" value="0.00" dir="ltr">
+            </label>
+            <label class="field">
+              <span data-text="gpLabel">GP, Consultant &amp; CCS Fees (€/yr)</span>
+              <input id="annualGpConsultantIn" type="text" inputmode="decimal" autocomplete="off" value="0.00" dir="ltr">
+            </label>
+            <label class="field">
+              <span data-text="hospLabel">Hospital &amp; Diagnostic Fees (€/yr)</span>
+              <input id="annualHospitalDiagnosticIn" type="text" inputmode="decimal" autocomplete="off" value="0.00" dir="ltr">
+            </label>
+            <label class="field">
+              <span data-text="dentalMed2Label">Non-Routine Dental — Med 2 (€/yr)</span>
+              <input id="annualNonRoutineDentalMed2In" type="text" inputmode="decimal" autocomplete="off" value="0.00" dir="ltr">
+            </label>
+            <label class="field">
+              <span data-text="physioLabel">Physio, Maternity &amp; Appliances (€/yr)</span>
+              <input id="annualPhysioMaternityOtherIn" type="text" inputmode="decimal" autocomplete="off" value="0.00" dir="ltr">
+            </label>
+            <label class="field">
+              <span data-text="otcLabel">Excluded OTC / Routine Dental &amp; Eye (€/yr)</span>
+              <input id="annualOtcUnapprovedIn" type="text" inputmode="decimal" autocomplete="off" value="0.00" dir="ltr">
+            </label>
+          </div>
+        </details>
+
+        <details id="reimbDetails" class="sub-panel">
+          <summary data-text="reimbSectionTitle">Reimbursements &amp; Insurance (§469(3)(c))</summary>
+          <div class="form-grid sub-grid">
+            <label class="field">
+              <span data-text="insReimbLabel">Health Insurance Reimbursements (€/yr)</span>
+              <input id="annualInsuranceReimbursementIn" type="text" inputmode="decimal" autocomplete="off" value="0.00" dir="ltr">
+            </label>
+            <label class="field">
+              <span data-text="otherReimbLabel">Other Grants / Compensation (€/yr)</span>
+              <input id="annualOtherGrantsReimbursementIn" type="text" inputmode="decimal" autocomplete="off" value="0.00" dir="ltr">
+            </label>
+          </div>
+        </details>
+
+        <p class="legal-note" data-text="legalNote">2026 Ireland model: DPS €80/calendar month (S.I. 77/2022) + Revenue §469 20% relief via myAccount/ROS (paper Form Med 1 retired; 4-year claim window; 6-year receipt retention). Single payer or jointly-assessed couple (§469(3)(a)). Excludes nursing homes (marginal rate up to 40%), Medical Card, LTI, routine dental/ophthalmic &amp; OTC.</p>
+      </section>
+    </div>
+  </main>
+
+  <div id="toast" class="toast" popover="manual" role="status" aria-live="polite">
+    <span id="toastText"></span>
+    <button id="undoBtn" type="button" class="toast-undo" hidden data-text="undoBtn">Undo</button>
+  </div>
+
+  <dialog id="helpDialog" class="help-dialog">
+    <div class="dialog-head">
+      <strong data-text="helpTitle">Help, Official Irish Sources &amp; Privacy</strong>
+      <button id="closeHelpBtn" type="button" class="icon-btn" aria-label="Close">×</button>
+    </div>
+    <div class="dialog-body">
+      <section class="pref-row">
+        <label for="language" data-text="langLabel">Language</label>
+        <select id="language" class="lang-select">
+          <option value="auto" data-text="auto">Auto</option>
+          <option value="en">English (Ireland)</option>
+          <option value="ga">Gaeilge (Éire)</option>
+        </select>
+      </section>
+      <section>
+        <h3 data-text="sourcesHeading">Official Ireland Primary Statutory Sources</h3>
+        <p data-text="sourcesBody">Health Act 1970 §59(2), S.I. No. 577/2017 &amp; S.I. No. 77/2022 (€80/calendar month DPS cap for adult, spouse/partner, children &lt;18, &lt;23 in full-time education, or 18+ incapacitated dependent children; free HRT at participating pharmacies); Taxes Consolidation Act 1997 §469, Notes for Guidance Part 15 (§469(3)(a) joint assessment, §469(3)(c) received + expected reimbursements, §469(5) year-of-treatment election) &amp; March 2026 Revenue TDM Part 15-01-12 (20% standard rate, 2026 Common Conditions Service pharmacist consultations/prescriptions, Form Med 2, online claim via myAccount/ROS, 4-year rule, 6-year retention / Receipts Tracker).</p>
+      </section>
+      <section>
+        <h3 data-text="assumptionsHeading">Key Boundaries &amp; Anti-Double-Counting</h3>
+        <p data-text="assumptionsBody">All arithmetic uses exact BigInt euro cents (model nearest-cent HALF_UP). Only actual out-of-pocket prescribed drugs paid (up to €80/mo for DPS items) qualify for 20% relief — never the DPS-covered excess. Relief reduces net Irish Income Tax only (cannot refund USC or PRSI; no carry-forward). Split-pharmacy HSE refunds are conditional estimates assuming retail price equals HSE approved reimbursement price.</p>
+      </section>
+      <section class="pref-row">
+        <span data-text="saveLocalLabel">Save inputs on this device (off by default)</span>
+        <div class="pref-btns">
+          <button id="saveLocalBtn" type="button" class="chip-toggle" aria-pressed="false" data-text="saveLocalBtn">Save on this device</button>
+          <button id="clearSavedBtn" type="button" class="btn-secondary" data-text="clearSavedBtn">Clear saved data</button>
+        </div>
+      </section>
+      <!-- web:install -->
+      <section class="web-only-box">
+        <h3 data-text="updates">Updates &amp; Offline</h3>
+        <button id="update" type="button" class="btn-secondary" hidden data-text="updateBtn">Update app</button>
+        <p data-text="browserUpdates">The app checks for updates when online.</p>
+        <p id="updateStatus" class="muted" role="status"></p>
+        <a id="offline" class="btn-secondary" href="./offline.html" download="ie-drug-cap-offline.html" data-text="downloadOffline">Download offline HTML</a>
+        <p data-text="downloadHelp">Save a single self-contained HTML file that works offline.</p>
+        <div id="versions" hidden>
+          <p id="versionNotice"></p>
+          <p id="activeVersion"></p>
+          <ul id="pastVersions"></ul>
+          <a id="allVersions" href="./history/">All versions</a>
+        </div>
+      </section>
+      <!-- /web:install -->
+      <section class="dialog-footer-links">
+        <a id="moreApps" href="https://peterkuo.github.io/webApps/" target="_blank" rel="noopener">All TaiOne WebApps</a>
+        <span>·</span>
+        <a id="feedback" href="https://peterkuo.github.io/webApps/feedback/?app=ie-drug-cap" target="_blank" rel="noopener">Feedback</a>
+        <span>·</span>
+        <a href="./LICENSE" dir="ltr">MIT License</a>
+      </section>
+    </div>
+  </dialog>
+</body>
+</html>

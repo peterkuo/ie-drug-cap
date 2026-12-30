@@ -1,0 +1,104 @@
+{
+  "version": "1.1.0",
+  "sourceVersion": "calculator-kit-1.1.0",
+  "shared": [
+    "calc-kit.js",
+    "tools/calculator-kit/calc-kit.css",
+    "tools/calculator-kit/runtime/json-schema-check.mjs",
+    "tools/calculator-kit/runtime/numeric.mjs",
+    "tools/calculator-kit/runtime/calendar.mjs",
+    "tools/calculator-kit/runtime/guardrails.mjs",
+    "tools/calculator-kit/runtime/primitives.mjs",
+    "tools/calculator-kit/runtime/validate.mjs",
+    "tools/calculator-kit/runtime/engine.mjs",
+    "tools/calculator-kit/runtime/runtime-ui.mjs"
+  ],
+  "artifacts": [
+    "calc-descriptor.js",
+    "tools/calculator-kit/descriptor.json",
+    "tools/calculator-kit/calculator-kit.lock.json",
+    "tools/oracles/index.json"
+  ],
+  "checks": {
+    "amountInput": {
+      "kind": "amount",
+      "basis": "IE-DPS-AMOUNT: Strict EUR cents parser (2 decimals, ungrouped, unsigned, 0..250,000.00)",
+      "regional": true
+    },
+    "activeMonthsField": {
+      "kind": "field",
+      "basis": "S.I. 77/2022: Uniform active prescription months accepts integer 1..12",
+      "regional": true
+    },
+    "monthlyApprovedRxField": {
+      "kind": "field",
+      "basis": "HSE DPS: Monthly approved Rx at HSE reimbursement prices accepts 0.00..25,000.00 EUR",
+      "regional": true
+    },
+    "pharmacyCappedField": {
+      "kind": "field",
+      "basis": "HSE Split-Pharmacy Refunds: Pharmacy #1 capped savings requires splitPharmacies=1 and <= monthly excess above €80",
+      "regional": true
+    },
+    "peakMonthsField": {
+      "kind": "field",
+      "basis": "Seasonal Variable Mode: peakMonths + lowMonths strictly bounded in 1..12",
+      "regional": true
+    },
+    "prescribedNonDpsField": {
+      "kind": "field",
+      "basis": "TCA 1997 §469 & 2026 TDM §3.2: Prescribed non-DPS / CCS medicines accept 0.00..250,000.00 EUR",
+      "regional": true
+    },
+    "gpConsultantField": {
+      "kind": "field",
+      "basis": "TCA 1997 §469: GP, consultant & 2026 CCS pharmacist fees accept 0.00..250,000.00 EUR",
+      "regional": true
+    },
+    "hospitalDiagnosticField": {
+      "kind": "field",
+      "basis": "TCA 1997 §469: Hospital & practitioner-referred diagnostic fees accept 0.00..250,000.00 EUR",
+      "regional": true
+    },
+    "nonRoutineDentalField": {
+      "kind": "field",
+      "basis": "TCA 1997 §469 & Form Med 2: Non-routine dental accepts 0.00..250,000.00 EUR",
+      "regional": true
+    },
+    "otcUnapprovedField": {
+      "kind": "field",
+      "basis": "TCA 1997 §469: Excluded OTC / routine dental & ophthalmic tracked separately without tax relief",
+      "regional": true
+    },
+    "insuranceReimbursementField": {
+      "kind": "field",
+      "basis": "TCA 1997 §469(3)(c): Received + receivable reimbursements cannot exceed gross qualifying health expenses",
+      "regional": true
+    },
+    "availableIncomeTaxField": {
+      "kind": "field",
+      "basis": "TCA 1997 §469: Non-refundable Income Tax liability cap accepts 0.00..500,000.00 EUR",
+      "regional": true
+    },
+    "scheduleModeEnumField": {
+      "kind": "field",
+      "basis": "Schedule mode enum accepts uniform, variable",
+      "regional": true
+    },
+    "splitPharmaciesEnumField": {
+      "kind": "field",
+      "basis": "HSE DPS: splitPharmacies=1 strictly requires dpsRegistered=1",
+      "regional": true
+    },
+    "dpsCapMonthlyCliff": {
+      "kind": "boundary",
+      "basis": "S.I. No. 77/2022: Monthly €80.00 DPS cap cliff (€79.99 -> €0, €80.00 -> €0, €80.01 -> €0.01)",
+      "regional": true
+    },
+    "incomeTaxCapCliff": {
+      "kind": "boundary",
+      "basis": "TCA 1997 §469: Non-refundable Income Tax credit cliff (€191.99 -> €191.99, €192.00 -> €192.00, €192.01 -> €192.00)",
+      "regional": true
+    }
+  }
+}

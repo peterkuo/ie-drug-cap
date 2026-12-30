@@ -1,0 +1,444 @@
+{
+  "schemaVersion": "1.0.0",
+  "appId": "ie-drug-cap",
+  "r230Probes": {
+    "amount": {
+      "digits": 2,
+      "decimal": ".",
+      "group": ",",
+      "allowGrouping": false,
+      "allowSpaceGrouping": false,
+      "signed": false,
+      "min": "0",
+      "max": "25000000",
+      "empty": null,
+      "zero": 0,
+      "grouped": [
+        "1,200.00",
+        null
+      ],
+      "extra": [
+        [
+          "80.00",
+          8000
+        ],
+        [
+          "145.00",
+          14500
+        ],
+        [
+          "63.13",
+          6313
+        ],
+        [
+          "1,200.00",
+          null
+        ],
+        [
+          "-10.00",
+          null
+        ],
+        [
+          "10.005",
+          null
+        ]
+      ],
+      "basis": "IE-DPS-AMOUNT: Strict EUR cents parser (2 decimals, ungrouped, unsigned, 0..250,000.00)"
+    },
+    "fields": {
+      "activeMonthsField": {
+        "field": "activeMonths",
+        "outputId": "annualNetApprovedRxCents",
+        "evaluationDate": "2026-06-15",
+        "valid": [
+          "12",
+          96000
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "0",
+            null
+          ],
+          [
+            "13",
+            null
+          ],
+          [
+            "6.5",
+            null
+          ]
+        ],
+        "basis": "S.I. 77/2022: Uniform active prescription months accepts integer 1..12"
+      },
+      "monthlyApprovedRxField": {
+        "field": "monthlyApprovedRxEur",
+        "outputId": "annualDpsSavingsCents",
+        "evaluationDate": "2026-06-15",
+        "valid": [
+          "145.00",
+          78000
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "-1.00",
+            null
+          ],
+          [
+            "25000.01",
+            null
+          ],
+          [
+            "1,200.00",
+            null
+          ]
+        ],
+        "basis": "HSE DPS: Monthly approved Rx at HSE reimbursement prices accepts 0.00..25,000.00 EUR"
+      },
+      "pharmacyCappedField": {
+        "field": "monthlyPharmacyCappedSavingsEur",
+        "outputId": "annualHseRefundEstCents",
+        "evaluationDate": "2026-06-15",
+        "valid": [
+          {
+            "splitPharmacies": "1",
+            "monthlyApprovedRxEur": "130.00",
+            "monthlyPharmacyCappedSavingsEur": "20.00"
+          },
+          36000
+        ],
+        "cases": [
+          [
+            {
+              "splitPharmacies": "0",
+              "monthlyApprovedRxEur": "130.00",
+              "monthlyPharmacyCappedSavingsEur": "20.00"
+            },
+            null
+          ],
+          [
+            {
+              "splitPharmacies": "1",
+              "monthlyApprovedRxEur": "130.00",
+              "monthlyPharmacyCappedSavingsEur": "50.01"
+            },
+            null
+          ]
+        ],
+        "basis": "HSE Split-Pharmacy Refunds: Pharmacy #1 capped savings requires splitPharmacies=1 and <= monthly excess above €80"
+      },
+      "peakMonthsField": {
+        "field": "peakMonths",
+        "outputId": "annualDpsSavingsCents",
+        "evaluationDate": "2026-06-15",
+        "valid": [
+          {
+            "scheduleMode": "variable",
+            "peakMonths": "3",
+            "lowMonths": "9"
+          },
+          24000
+        ],
+        "cases": [
+          [
+            {
+              "scheduleMode": "variable",
+              "peakMonths": "0",
+              "lowMonths": "0"
+            },
+            null
+          ],
+          [
+            {
+              "scheduleMode": "variable",
+              "peakMonths": "7",
+              "lowMonths": "6"
+            },
+            null
+          ]
+        ],
+        "basis": "Seasonal Variable Mode: peakMonths + lowMonths strictly bounded in 1..12"
+      },
+      "prescribedNonDpsField": {
+        "field": "annualPrescribedNonDpsEur",
+        "outputId": "netQualifyingHealthCents",
+        "evaluationDate": "2026-06-15",
+        "valid": [
+          "360.00",
+          132000
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "-5.00",
+            null
+          ],
+          [
+            "250000.01",
+            null
+          ]
+        ],
+        "basis": "TCA 1997 §469 & 2026 TDM §3.2: Prescribed non-DPS / CCS medicines accept 0.00..250,000.00 EUR"
+      },
+      "gpConsultantField": {
+        "field": "annualGpConsultantEur",
+        "outputId": "otherQualifyingMedicalCents",
+        "evaluationDate": "2026-06-15",
+        "valid": [
+          "240.00",
+          24000
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "-10.00",
+            null
+          ],
+          [
+            "250000.01",
+            null
+          ]
+        ],
+        "basis": "TCA 1997 §469: GP, consultant & 2026 CCS pharmacist fees accept 0.00..250,000.00 EUR"
+      },
+      "hospitalDiagnosticField": {
+        "field": "annualHospitalDiagnosticEur",
+        "outputId": "otherQualifyingMedicalCents",
+        "evaluationDate": "2026-06-15",
+        "valid": [
+          "400.00",
+          40000
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "-1.00",
+            null
+          ],
+          [
+            "250000.01",
+            null
+          ]
+        ],
+        "basis": "TCA 1997 §469: Hospital & practitioner-referred diagnostic fees accept 0.00..250,000.00 EUR"
+      },
+      "nonRoutineDentalField": {
+        "field": "annualNonRoutineDentalMed2Eur",
+        "outputId": "netQualifyingHealthCents",
+        "evaluationDate": "2026-06-15",
+        "valid": [
+          "1500.00",
+          246000
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "-1.00",
+            null
+          ],
+          [
+            "250000.01",
+            null
+          ]
+        ],
+        "basis": "TCA 1997 §469 & Form Med 2: Non-routine dental accepts 0.00..250,000.00 EUR"
+      },
+      "otcUnapprovedField": {
+        "field": "annualOtcUnapprovedEur",
+        "outputId": "finalNetOutOfPocketCents",
+        "evaluationDate": "2026-06-15",
+        "valid": [
+          "420.00",
+          118800
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "-1.00",
+            null
+          ],
+          [
+            "250000.01",
+            null
+          ]
+        ],
+        "basis": "TCA 1997 §469: Excluded OTC / routine dental & ophthalmic tracked separately without tax relief"
+      },
+      "insuranceReimbursementField": {
+        "field": "annualInsuranceReimbursementEur",
+        "outputId": "netQualifyingHealthCents",
+        "evaluationDate": "2026-06-15",
+        "valid": [
+          "100.00",
+          86000
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "-1.00",
+            null
+          ],
+          [
+            "960.01",
+            null
+          ]
+        ],
+        "basis": "TCA 1997 §469(3)(c): Received + receivable reimbursements cannot exceed gross qualifying health expenses"
+      },
+      "availableIncomeTaxField": {
+        "field": "availableIncomeTaxEur",
+        "outputId": "estimatedTaxReliefCents",
+        "evaluationDate": "2026-06-15",
+        "valid": [
+          "5000.00",
+          19200
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "-1.00",
+            null
+          ],
+          [
+            "500000.01",
+            null
+          ]
+        ],
+        "basis": "TCA 1997 §469: Non-refundable Income Tax liability cap accepts 0.00..500,000.00 EUR"
+      },
+      "scheduleModeEnumField": {
+        "field": "scheduleMode",
+        "outputId": "annualGrossApprovedRxCents",
+        "evaluationDate": "2026-06-15",
+        "valid": [
+          "uniform",
+          174000
+        ],
+        "cases": [
+          [
+            "weekly",
+            null
+          ],
+          [
+            "",
+            null
+          ]
+        ],
+        "basis": "Schedule mode enum accepts uniform, variable"
+      },
+      "splitPharmaciesEnumField": {
+        "field": "splitPharmacies",
+        "outputId": "annualHseRefundEstCents",
+        "evaluationDate": "2026-06-15",
+        "valid": [
+          {
+            "dpsRegistered": "1",
+            "splitPharmacies": "0"
+          },
+          0
+        ],
+        "cases": [
+          [
+            {
+              "dpsRegistered": "0",
+              "splitPharmacies": "1"
+            },
+            null
+          ],
+          [
+            "yes",
+            null
+          ]
+        ],
+        "basis": "HSE DPS: splitPharmacies=1 strictly requires dpsRegistered=1"
+      }
+    },
+    "boundaries": {
+      "dpsCapMonthlyCliff": {
+        "field": "monthlyApprovedRxEur",
+        "outputId": "annualDpsSavingsCents",
+        "evaluationDate": "2026-06-15",
+        "before": [
+          {
+            "activeMonths": "1",
+            "monthlyApprovedRxEur": "79.99"
+          },
+          0
+        ],
+        "at": [
+          {
+            "activeMonths": "1",
+            "monthlyApprovedRxEur": "80.00"
+          },
+          0
+        ],
+        "after": [
+          {
+            "activeMonths": "1",
+            "monthlyApprovedRxEur": "80.01"
+          },
+          1
+        ],
+        "basis": "S.I. No. 77/2022: Monthly €80.00 DPS cap cliff (€79.99 -> €0, €80.00 -> €0, €80.01 -> €0.01)"
+      },
+      "incomeTaxCapCliff": {
+        "field": "availableIncomeTaxEur",
+        "outputId": "estimatedTaxReliefCents",
+        "evaluationDate": "2026-06-15",
+        "before": [
+          {
+            "activeMonths": "12",
+            "monthlyApprovedRxEur": "145.00",
+            "availableIncomeTaxEur": "191.99"
+          },
+          19199
+        ],
+        "at": [
+          {
+            "activeMonths": "12",
+            "monthlyApprovedRxEur": "145.00",
+            "availableIncomeTaxEur": "192.00"
+          },
+          19200
+        ],
+        "after": [
+          {
+            "activeMonths": "12",
+            "monthlyApprovedRxEur": "145.00",
+            "availableIncomeTaxEur": "192.01"
+          },
+          19200
+        ],
+        "basis": "TCA 1997 §469: Non-refundable Income Tax credit cliff (€191.99 -> €191.99, €192.00 -> €192.00, €192.01 -> €192.00)"
+      }
+    }
+  }
+}
