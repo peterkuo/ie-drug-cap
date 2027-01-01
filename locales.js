@@ -168,7 +168,8 @@ const messages = {
     errPharmCappedExceedsExcess: 'Pharmacy #1 capped savings cannot exceed monthly approved spend above €80.00.',
     errVarMonthsRange: 'In Seasonal mode, Peak Months + Low Months must be between 1 and 12.',
     errReimbExceedsQual: 'Reimbursements (received + expected) cannot exceed gross qualifying health expenses.',
-    moreAppsAria: 'All TaiOne WebApps'
+    moreAppsAria: 'All TaiOne WebApps',
+    shareApp: "Share this app"
   },
   ga: {
     name: 'Gaeilge (Éire)',
@@ -337,7 +338,8 @@ const messages = {
     errPharmCappedExceedsExcess: 'Ní féidir le lascaine Chógaslann #1 a bheith níos mó ná an barrachas os cionn €80.00.',
     errVarMonthsRange: 'I mód Séasúrach, caithfidh Buaicmhíonna + Míonna Ísle a bheith idir 1 agus 12.',
     errReimbExceedsQual: 'Ní féidir le haisíocaíochtaí a bheith níos mó ná costais sláinte cáilithe comhlána.',
-    moreAppsAria: 'Gach Aip Gréasáin TaiOne'
+    moreAppsAria: 'Gach Aip Gréasáin TaiOne',
+    shareApp: "Share this app"
   }
 };
 
